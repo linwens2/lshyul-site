@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="L SHYU L is an Amazon brand focused on lighting products under Tools & Home Improvement.">
+  <title>L SHYU L — Lighting for Everyday Spaces</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202a30;
+      --muted: #66737b;
+      --line: #e6eaec;
+      --brand: #42636a;
+      --brand-soft: #edf3f2;
+      --paper: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand-link { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .logo-box { display: inline-flex; align-items: center; justify-content: flex-start; flex: none; min-width: 0; }
+    .logo-box img { display: block; width: auto; height: 30px; max-width: 96px; object-fit: contain; mix-blend-mode: multiply; }
+    .logo-fallback { display: none; color: var(--brand); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.06em; line-height: 1; }
+    .logo-nav { max-width: 96px; }
+    .logo-nav .logo-fallback { font-size: 1.4rem; }
+    .brand-name { color: var(--ink); font-size: 1rem; font-weight: 700; letter-spacing: 0.12em; white-space: nowrap; }
+    nav { display: flex; align-items: center; gap: clamp(18px, 4vw, 42px); }
+    nav a { color: var(--muted); font-size: 0.9rem; text-decoration: none; transition: color 0.2s ease; }
+    nav a:hover { color: var(--brand); }
+
+    .hero { min-height: 500px; display: grid; align-items: center; padding-block: 76px 66px; }
+    .hero-content { max-width: 760px; animation: fade-in 0.85s ease both; }
+    .logo-hero { max-width: 300px; margin-bottom: 28px; }
+    .logo-hero img { height: auto; width: auto; max-width: 300px; max-height: 112px; }
+    .logo-hero .logo-fallback { font-size: 4rem; }
+    .eyebrow { margin: 0 0 18px; color: var(--brand); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(3rem, 9vw, 6.5rem); line-height: 0.98; letter-spacing: -0.065em; }
+    .hero-copy { max-width: 570px; margin: 24px 0 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.7; }
+    .scroll-hint { display: inline-flex; align-items: center; gap: 12px; margin-top: 38px; color: var(--brand); font-size: 0.82rem; letter-spacing: 0.05em; text-decoration: none; }
+    .scroll-hint::before { width: 34px; height: 1px; background: var(--brand); content: ""; }
+
+    section { padding-block: 84px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    .section-heading h2, .about-layout h2, .contact h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -0.045em; }
+    .section-heading p { max-width: 360px; margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+    .products { background: #f8f9f8; border-block: 1px solid var(--line); }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card { overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(32, 42, 48, 0.09); }
+    .product-art { position: relative; height: 230px; display: grid; place-items: center; overflow: hidden; background: var(--brand-soft); }
+    .product-art::before, .product-art::after { position: absolute; border: 1px solid rgba(66, 99, 106, 0.12); border-radius: 50%; content: ""; }
+    .product-art::before { width: 190px; height: 190px; }
+    .product-art::after { width: 250px; height: 250px; }
+    .fixture { position: relative; z-index: 1; }
+
+    /* Desk lamp: rectangular head, articulated slender arm, and weighted base. */
+    .desk-lamp { width: 150px; height: 150px; }
+    .desk-head { position: absolute; top: 12px; left: 79px; width: 63px; height: 19px; background: #d5dfdd; border: 1px solid #91a8a5; border-radius: 3px; transform: rotate(-12deg); }
+    .desk-head::after { position: absolute; right: 5px; bottom: -4px; left: 5px; height: 3px; background: #fff; content: ""; }
+    .desk-arm-upper { position: absolute; top: 32px; left: 81px; width: 5px; height: 55px; background: #78918f; border-radius: 3px; transform: rotate(27deg); transform-origin: top center; }
+    .desk-joint { position: absolute; top: 76px; left: 54px; width: 12px; height: 12px; background: #9aafad; border: 2px solid var(--brand-soft); border-radius: 50%; }
+    .desk-arm-lower { position: absolute; top: 88px; left: 57px; width: 5px; height: 41px; background: #78918f; border-radius: 3px; /** transform: rotate(-10deg); transform-origin: top center;**/ }
+    .desk-base { position: absolute; bottom: 12px; left: 27px; width: 70px; height: 11px; background: #78918f; border-radius: 50%; }
+
+    /* Table lamp: centered shade, straight stem, and compact base. */
+    .table-lamp { width: 150px; height: 160px; }
+    .table-shade { position: absolute; top: 20px; left: 31px; width: 88px; height: 53px; background: #d5dfdd; border: 1px solid #91a8a5; clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); }
+    .table-shade::after { position: absolute; right: 13px; bottom: 5px; left: 13px; height: 3px; background: rgba(255,255,255,.85); content: ""; }
+    .table-stem { position: absolute; top: 72px; left: 72px; width: 6px; height: 62px; background: #78918f; }
+    .table-base { position: absolute; bottom: 13px; left: 44px; width: 62px; height: 13px; background: #78918f; border-radius: 50%; }
+
+    /* Floor lamp: tall upright pole, angled shade, and broad round foot. */
+    .floor-lamp { width: 150px; height: 176px; }
+    .floor-shade { position: absolute; top: 12px; left: 49px; width: 60px; height: 38px; background: #d5dfdd; border: 1px solid #91a8a5; border-radius: 30px 30px 8px 8px; }
+    .floor-shade::after { position: absolute; right: 9px; bottom: 5px; left: 9px; height: 3px; background: #fff; border-radius: 3px; content: ""; }
+    .floor-pole { position: absolute; top: 50px; left: 76px; width: 6px; height: 108px; background: #78918f; }
+    .floor-base { position: absolute; bottom: 7px; left: 45px; width: 68px; height: 15px; background: #78918f; border-radius: 50%; }
+
+    .product-info { padding: 22px 22px 24px; }
+    .product-info h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .product-info p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+    .about-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+    .about-copy p { margin: 0 0 16px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+    .contact { background: var(--brand); color: #fff; }
+    .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact p { margin: 10px 0 0; color: rgba(255, 255, 255, 0.76); line-height: 1.6; }
+    .email-link { display: inline-block; padding: 13px 18px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 3px; color: #fff; font-size: 0.95rem; text-decoration: none; transition: background 0.2s ease, color 0.2s ease; }
+    .email-link:hover { background: #fff; color: var(--brand); }
+    footer { padding-block: 22px; color: var(--muted); font-size: 0.82rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 760px) {
+      .hero { min-height: 430px; padding-block: 64px 56px; }
+      section { padding-block: 64px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-layout { grid-template-columns: 1fr; gap: 24px; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 36px, 1120px); }
+      .nav { min-height: 68px; }
+      .brand-link { gap: 8px; }
+      .brand-name { font-size: 0.86rem; letter-spacing: 0.08em; }
+      nav { gap: 13px; }
+      nav a { font-size: 0.78rem; }
+      .logo-nav img { height: 28px; max-width: 84px; }
+      .logo-nav { max-width: 84px; }
+      .logo-hero, .logo-hero img { max-width: 80vw; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product-art { height: 210px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand-link" href="#top" aria-label="L SHYU L home">
+        <span class="logo-box logo-nav">
+          <img src="./logo.png" alt="" onerror="this.onerror=null;this.src='logo.svg';this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='inline';}">
+          <span class="logo-fallback" aria-hidden="true">L</span>
+        </span>
+        <span class="brand-name">L SHYU L</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <span class="logo-box logo-hero" aria-hidden="true">
+          <img src="logo.png" alt="" onerror="this.onerror=null;this.src='logo.svg';this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='inline';}">
+          <span class="logo-fallback">L</span>
+        </span>
+        <p class="eyebrow">Lighting · Tools &amp; Home Improvement</p>
+        <h1 id="hero-title">L SHYU L</h1>
+        <p class="hero-copy">Thoughtful lighting for the spaces where everyday life happens.</p>
+        <a class="scroll-hint" href="#products">Explore our products</a>
+      </div>
+    </section>
+
+    <section class="products" id="products" aria-labelledby="products-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="products-title">Our products</h2>
+          <p>Practical lighting essentials designed to bring clarity and comfort to daily spaces.</p>
+        </div>
+        <div class="product-grid">
+          <article class="card">
+            <div class="product-art" aria-hidden="true">
+              <div class="fixture desk-lamp"><span class="desk-head"></span><span class="desk-arm-upper"></span><span class="desk-joint"></span><span class="desk-arm-lower"></span><span class="desk-base"></span></div>
+            </div>
+            <div class="product-info">
+              <h3>Desk Lamp</h3>
+              <p>Adjustable task lighting for reading, studying, and focused work.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="product-art" aria-hidden="true">
+              <div class="fixture table-lamp"><span class="table-shade"></span><span class="table-stem"></span><span class="table-base"></span></div>
+            </div>
+            <div class="product-info">
+              <h3>Table Lamp</h3>
+              <p>Warm ambient lighting for bedrooms, living rooms, and bedside tables.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="product-art" aria-hidden="true">
+              <div class="fixture floor-lamp"><span class="floor-shade"></span><span class="floor-pole"></span><span class="floor-base"></span></div>
+            </div>
+            <div class="product-info">
+              <h3>Floor Lamp</h3>
+              <p>Tall standing light for living spaces, corners, and reading nooks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="about" aria-labelledby="about-title">
+      <div class="about-layout">
+        <h2 id="about-title">About L SHYU L</h2>
+        <div class="about-copy">
+          <p>L SHYU L is an Amazon brand focused on lighting products under Tools &amp; Home Improvement.</p>
+          <p>Our business offers practical lighting for everyday home use, including task, ambient, and standing lamps designed for different rooms and routines.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>For business inquiries, contact our team by email.</p>
+        </div>
+        <a class="email-link" href="mailto:shyudirect@gmail.com">shyudirect@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> L SHYU L. All rights reserved.</span>
+      <span>Lighting · Tools &amp; Home Improvement</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
